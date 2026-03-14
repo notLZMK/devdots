@@ -13,18 +13,14 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # default programs
 export EDITOR="nvim"
-export TERM="foot"
-export TERMINAL="foot"
-export MUSPLAYER="rmpc"
-export BROWSER="zen"
-export BROWSER2="vivaldi"
+export TERM="xterm-256color"
+
 
 # history files
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
 export PYTHON_HISTORY="$XDG_DATA_HOME/python/history"
 
 # Keep Home Clean
-export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc-2.0"
 export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
 # export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
 export GNUPGHOME="$XDG_DATA_HOME/gnupg"
@@ -36,13 +32,6 @@ export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
 export NUGET_PACKAGES="$XDG_CACHE_HOME/NuGetPackages"
 export FFMPEG_DATADIR="$XDG_CONFIG_HOME/ffmpeg"
-
-# Fix blank screens in java apps
-export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
-export _JAVA_AWT_WM_NONREPARENTING=1
-
-# Qemu
-export LIBVIRT_DEFAULT_URI="qemu:///system"
 
 # FZF
 export FZF_DEFAULT_OPTS='
