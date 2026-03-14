@@ -63,7 +63,6 @@ bindkey -e
 bindkey "^[[1;5C" forward-word         
 bindkey "^[[1;5D" backward-word         
 bindkey "^[[3~"   delete-char           
-
 bindkey "^[[3^"   kill-word             
 bindkey "^K"      kill-whole-line
 bindkey "^[[Z"    reverse-menu-complete
@@ -78,21 +77,9 @@ _prompt_venv() { [[ -n $VIRTUAL_ENV ]] && echo " $(basename $VIRTUAL_ENV) " }
 precmd() { vcs_info }
 
 NEWLINE=$'\n'
-PROMPT='${NEWLINE}%K{#32302f}%F{#d5c4a1}$(_prompt_venv)%K{#504945}%F{#d5c4a1} %~ ${vcs_info_msg_0_}%f%k ❯ '
+PROMPT='${NEWLINE}%K{#0d3d3d}%F{#8ec07c}$(_prompt_venv)%K{#08bdba}%F{#1d2021} %~ ${vcs_info_msg_0_}%f%k ❯ '
 
 # plugins & tools
-
-function y() {
-    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-    yazi "$@" --cwd-file="$tmp"
-    IFS= read -r -d '' cwd < "$tmp"
-    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
-    rm -f -- "$tmp"
-}
-
-if command -v labctl >/dev/null 2>&1; then
-  source <(labctl completion zsh) 2>/dev/null
-fi
 
 source <(fzf --zsh)
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
