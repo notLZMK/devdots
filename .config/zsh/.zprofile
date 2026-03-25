@@ -12,8 +12,7 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # default programs
 export EDITOR="nvim"
-[[ -z "$TMUX" ]] && export TERM="xterm-256color"
-export CLIPBOARD_COPY="clip"
+export TERM="xterm-256color"
 
 # history files
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
@@ -74,5 +73,5 @@ export LESS_TERMCAP_us="$(printf '%b' '[1;32m')"
 export LESS_TERMCAP_ue="$(printf '%b' '[0m')"
 
 # Miscs
-export SCRIPT_DIR="$XDG_CONFIG_HOME/shell/scripts"
+# export SCRIPT_DIR="$XDG_CONFIG_HOME/shell/scripts"
 export PATH="$PATH:$GOBIN:$CARGO_HOME/bin:$HOME/.local/bin"

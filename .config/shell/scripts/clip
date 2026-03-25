@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-input=$(cat)
-
-if [[ -n "${WAYLAND_DISPLAY:-}" ]] && command -v wl-copy &>/dev/null; then
-    printf '%s' "$input" | wl-copy
-else
-    # OSC 52 fallback — works through SSH + nested tmux
-    printf '\033]52;c;%s\a' "$(printf '%s' "$input" | base64)"
-fi
