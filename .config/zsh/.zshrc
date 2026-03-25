@@ -12,19 +12,37 @@ setopt hist_ignore_all_dups hist_save_no_dups hist_reduce_blanks
 setopt hist_ignore_space hist_verify extended_history hist_expire_dups_first
 
 # opts
-setopt auto_menu menu_complete
+setopt auto_menu
 setopt autocd cd_silent auto_param_slash
 setopt no_case_glob no_case_match
 setopt globdots extended_glob
 setopt interactive_comments no_beep
 setopt prompt_subst
 unsetopt prompt_sp
+
 stty stop undef
 
 # completions
 zmodload zsh/complist
 autoload -Uz compinit add-zsh-hook
 autoload -U colors && colors
+
+## regenerate completion cache
+if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
+  compinit
+else
+  compinit -C
+fi
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' special-dirs false
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33
+zstyle ':completion:*' squeeze-slashes false
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' rehash true
+zstyle ':completion:*:rm:*' ignore-line yes
+zstyle ':completion:*:mv:*' ignore-line yes
+# zstyle ':completion:*' file-list true # more detailed list
 
 ## autosuggestions and syntax_highlighting
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
@@ -40,23 +58,6 @@ ZSH_HIGHLIGHT_STYLES[builtin]='fg=blue,bold'
 ZSH_HIGHLIGHT_STYLES[function]='fg=magenta,bold'
 ZSH_HIGHLIGHT_STYLES[path]='fg=white,underline'
 ZSH_HIGHLIGHT_STYLES[globbing]='fg=yellow'
-
-## regenerate completion cache
-if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
-else
-  compinit -C
-fi
-
-zstyle ':completion:*' menu select
-zstyle ':completion:*' special-dirs true
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33
-zstyle ':completion:*' squeeze-slashes false
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-zstyle ':completion:*' rehash true
-zstyle ':completion:*:rm:*' ignore-line yes
-zstyle ':completion:*:mv:*' ignore-line yes
-# zstyle ':completion:*' file-list true # more detailed list
 
 # binds
 bindkey -e
@@ -80,7 +81,6 @@ NEWLINE=$'\n'
 PROMPT='${NEWLINE}%K{#0d3d3d}%F{#8ec07c}$(_prompt_venv)%K{#08bdba}%F{#1d2021} %~ ${vcs_info_msg_0_}%f%k ❯ '
 
 # plugins & tools
-
 source <(fzf --zsh)
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

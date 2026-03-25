@@ -3,6 +3,7 @@ vim.g.maplocalleader = ' '
 vim.g.have_nerd_font = true
 vim.o.number = true
 vim.o.relativenumber = true
+vim.opt.termguicolors = true
 
 -- Disable swap files
 vim.o.swapfile = false

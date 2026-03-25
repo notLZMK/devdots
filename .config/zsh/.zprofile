@@ -8,30 +8,25 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_STATE_HOME="$HOME/.local/state"
 
-# Zsh Config Location
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # default programs
 export EDITOR="nvim"
-export TERM="xterm-256color"
-
+[[ -z "$TMUX" ]] && export TERM="xterm-256color"
+export CLIPBOARD_COPY="clip"
 
 # history files
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
 export PYTHON_HISTORY="$XDG_DATA_HOME/python/history"
 
 # Keep Home Clean
-export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
-# export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
 export GNUPGHOME="$XDG_DATA_HOME/gnupg"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
+export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 export GOPATH="$XDG_DATA_HOME/go"
 export GOBIN="$GOPATH/bin"
 export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
-export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
-export NUGET_PACKAGES="$XDG_CACHE_HOME/NuGetPackages"
-export FFMPEG_DATADIR="$XDG_CONFIG_HOME/ffmpeg"
 
 # FZF
 export FZF_DEFAULT_OPTS='
@@ -43,6 +38,7 @@ export FZF_DEFAULT_OPTS='
     --color=info:#afaf87,prompt:#d7005f,pointer:#af5fff
     --color=marker:#87ff00,spinner:#af5fff,header:#87afaf
 '
+
 export FZF_CTRL_R_OPTS="
     --bind 'ctrl-y:execute-silent(echo -n {2..} | $CLIPBOARD_COPY)+abort'
     --color header:italic
@@ -68,7 +64,7 @@ fi
 
 # colored less + termcap vars
 export MANPAGER="less -R --use-color -Dd+r -Du+b" # colored man pages
-export LESS="R --use-color -Dd+r -Du+b"
+export LESS="-R --use-color -Dd+r -Du+b"
 export LESS_TERMCAP_mb="$(printf '%b' '[1;31m')"
 export LESS_TERMCAP_md="$(printf '%b' '[1;36m')"
 export LESS_TERMCAP_me="$(printf '%b' '[0m')"
@@ -79,4 +75,4 @@ export LESS_TERMCAP_ue="$(printf '%b' '[0m')"
 
 # Miscs
 export SCRIPT_DIR="$XDG_CONFIG_HOME/shell/scripts"
-export PATH="$PATH:$GOBIN:$CARGO_HOME/bin:$HOME/.local/bin:$SCRIPT_DIR"
+export PATH="$PATH:$GOBIN:$CARGO_HOME/bin:$HOME/.local/bin"
