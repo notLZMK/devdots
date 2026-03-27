@@ -24,7 +24,7 @@ vim.keymap.set("n", "<leader><leader>", "<cmd>FzfLua buffers<cr>", { desc = "[ ]
 vim.keymap.set("n", "<leader>/", "<cmd>FzfLua blines<cr>", { desc = "[/] Fuzzily search in current buffer" })
 
 vim.keymap.set("n", "<leader>s/", function()
-	require("fzf-lua").live_grep_glob({
+	require("fzf-lua").live_grep({
 		prompt = "Live Grep in Open Files> ",
 		grep_open_files = true,
 	})
@@ -34,6 +34,3 @@ vim.keymap.set("n", "<leader>sc", function()
 	require("fzf-lua").files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "[S]earch [C]onfig files" })
 
-vim.keymap.set("n", "<leader>sn", function()
-	require("fzf-lua").files({ cwd = vim.fn.expand("~/notes/") })
-end, { desc = "[S]earch [N]otes" })
