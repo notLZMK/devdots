@@ -12,7 +12,6 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # default programs
 export EDITOR="nvim"
-export TERM="xterm-256color"
 
 # history files
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
